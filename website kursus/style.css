@@ -1,0 +1,535 @@
+/* RESET dan FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    
+    --primary-color: #ff9800; 
+    --secondary-color: #3f51b5;
+    --dark-bg: #2d2d2d; 
+    --darker-bg: #222222; 
+    --light-text: #f4f4f9; 
+    --card-bg: #444444; 
+    --border-color: #666; 
+    --input-bg: #555555; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Efek Smooth Scroll (Penting untuk Anchor Links) */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg); 
+    color: var(--light-text); 
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- NAVIGASI BAR --- */
+.navbar {
+    background-color: var(--darker-bg); 
+    padding: 10px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.navbar nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-item {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--secondary-color);
+}
+
+.nav-item .icon, .dropbtn .icon {
+    margin-right: 8px;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+}
+
+.nav-item svg, .dropbtn svg {
+    stroke: white; 
+    width: 100%;
+    height: 100%;
+    fill: none;
+}
+
+.nav-item:hover {
+    background-color: #5c6bc0; 
+    transform: translateY(-2px);
+}
+
+.nav-item.active {
+    background-color: var(--primary-color);
+}
+
+.nav-item::after, .dropbtn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: white; 
+    transform: scaleX(0);
+    transition: transform 0.3s ease-out;
+}
+
+.nav-item:hover::after, .nav-item.active::after, .nav-dropdown:hover .dropbtn::after {
+    transform: scaleX(1);
+}
+
+/* Style Dropdown (About) */
+.nav-dropdown {
+    position: relative;
+    padding: 0; 
+    background-color: var(--secondary-color); 
+    border-radius: 5px;
+    transition: transform 0.1s;
+}
+
+.nav-dropdown:hover {
+    transform: translateY(-2px);
+}
+
+.nav-dropdown .dropbtn {
+    display: flex;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 5px;
+    background-color: var(--secondary-color);
+    position: relative; 
+    overflow: visible; 
+    gap: 5px; 
+    border: none;
+    cursor: pointer;
+    line-height: normal;
+}
+
+.nav-dropdown.active .dropbtn {
+    background-color: var(--primary-color); 
+}
+
+.dropdown-arrow {
+    font-size: 0.8em;
+    margin-left: 5px; 
+    transition: transform 0.3s ease-in-out;
+    display: inline-block;
+    color: white; 
+    line-height: 1; 
+}
+
+.nav-dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+    color: white;
+}
+
+.nav-dropdown:hover .dropdown-arrow svg {
+    transform: rotate(180deg);
+}
+
+.dropdown-content {
+    display: none; 
+    position: absolute;
+    background-color: var(--card-bg); 
+    min-width: 180px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+    z-index: 1;
+    top: 100%; 
+    left: 0;
+    border-radius: 0 0 5px 5px;
+    overflow: hidden;
+}
+
+.nav-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    color: var(--light-text);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    font-weight: 400;
+    transition: background-color 0.3s;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--dark-bg);
+    color: var(--primary-color); 
+}
+
+/* --- TATA LETAK UTAMA --- */
+.content-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.card {
+    background-color: var(--card-bg); 
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    max-width: 800px;
+    width: 100%;
+    text-align: center; 
+}
+
+/* --- INDEX.HTML (Halaman Utama) --- */
+.about-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-placeholder {
+    width: 400px; 
+    height: 250px;
+    background-color: transparent;
+    border: none; 
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+    padding: 0;
+}
+
+.logo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+.logo-placeholder:hover {
+    transform: scale(1.05) rotate(2deg); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+}
+
+.welcome-text {
+    font-size: 1.2em;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.main-heading {
+    font-size: 2.5em;
+    color: var(--secondary-color); 
+    margin-bottom: 15px;
+}
+
+.info-text {
+    max-width: 600px;
+    margin-bottom: 20px;
+    color: var(--light-text);
+}
+
+.link-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.about-link {
+    font-weight: 700;
+    color: var(--light-text); 
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: color 0.3s, background-color 0.3s;
+    text-align: center;
+    min-width: 250px;
+}
+
+.about-link:hover {
+    color: var(--primary-color); 
+    background-color: var(--dark-bg); 
+    text-decoration: underline;
+}
+
+
+.form-card {
+    padding: 40px 60px;
+    text-align: left; 
+}
+
+.form-heading {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.form-heading::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--secondary-color); 
+    border-radius: 50%;
+}
+
+.registration-form, .schedule-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-group label {
+    flex-basis: 150px;
+    font-weight: 600;
+    color: var(--light-text);
+}
+
+input[type="text"], textarea, select {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1em;
+    background-color: var(--input-bg); 
+    color: var(--light-text); 
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus, textarea:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 152, 0, 0.5);
+}
+
+.textarea-group {
+    align-items: flex-start;
+}
+
+.radio-group {
+    border: none;
+    padding-bottom: 0;
+}
+
+.radio-options {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.radio-options input[type="radio"] {
+    border: 2px solid var(--primary-color);
+}
+
+.radio-options input[type="radio"]:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--card-bg) inset; 
+}
+
+/* Tombol Submit */
+.submit-btn, .daftar-btn {
+    align-self: flex-end; 
+    background-color: var(--primary-color); 
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 15px;
+    width: 150px; 
+}
+
+.submit-btn:hover, .daftar-btn:hover {
+    background-color: #e68900;
+    transform: translateY(-2px);
+}
+
+/* --- ANIMASI SCROLL (FADE-IN) --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-element {
+    opacity: 0;
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out; 
+}
+
+.is-visible {
+    animation: fadeIn 1.0s ease-out forwards;
+    opacity: 1;
+}
+
+/* --- ABOUT.HTML (Gaya Blog & Grid) --- */
+.about-content {
+    text-align: left; 
+}
+
+.about-content h2, .about-content h3, .about-content h4 {
+    margin-top: 35px; 
+    color: var(--secondary-color); 
+}
+
+.about-heading {
+    color: var(--primary-color); 
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 5px;
+    display: inline-block; 
+}
+
+.about-content p {
+    margin-bottom: 15px;
+    text-align: justify; 
+}
+
+.about-content hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), var(--border-color), rgba(0, 0, 0, 0));
+    margin: 40px 0;
+}
+
+.contact-list, .social-list, .mission-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+    margin-left: 0;
+    color: var(--light-text);
+}
+
+.mission-list {
+    list-style: disc; 
+    margin-left: 40px;
+}
+
+.contact-list li, .social-list li {
+    margin-bottom: 5px;
+}
+
+.social-list a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.social-list a:hover {
+    text-decoration: underline;
+}
+
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.reverse-grid {
+    grid-template-columns: 1fr 2fr; 
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 200px; 
+    background-color: var(--darker-bg); 
+    border: 3px solid var(--primary-color);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9em;
+    color: var(--primary-color);
+    font-style: italic;
+    text-align: center;
+    padding: 10px;
+    background-size: cover; 
+    background-position: center; 
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.image-placeholder:hover {
+    transform: scale(1.02); 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+}
+
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Media Queries untuk Responsif */
+@media (max-width: 768px) {
+    .content-grid, .reverse-grid, .contact-grid {
+        grid-template-columns: 1fr; 
+    }
+    .image-placeholder {
+        height: 180px; 
+        margin-top: 15px;
+    }
+    .reverse-grid .image-side {
+        order: -1; 
+    }
+}
+
+/* --- FOOTER --- */
+.footer {
+    text-align: center;
+    padding: 15px 0;
+    background-color: var(--darker-bg); 
+    color: #bbb;
+    font-size: 0.9em;
+}
